@@ -1,0 +1,23 @@
+services:
+  mitmhub:
+    image: ghcr.io/ayanami520/mitmhub:latest
+    container_name: mitmhub
+    restart: unless-stopped
+    ports:
+      - "8888:8888" # HTTP(S) MITM proxy (LAN / Tailscale only)
+      - "8899:8899" # Web console
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Asia/Shanghai
+    command:
+      - "-mode"
+      - "ca"
+      - "-listen"
+      - "0.0.0.0:8888"
+      - "-web"
+      - "0.0.0.0:8899"
+      - "-data"
+      - "/data"
+      - "-lan-ip"
+      - "<YOUR_NAS_LAN_IP>"
